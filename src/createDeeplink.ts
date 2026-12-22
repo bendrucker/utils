@@ -83,11 +83,10 @@ export type CreateExtensionDeeplinkOptions = CreateInterExtensionDeeplinkOptions
 export type CreateDeeplinkOptions = CreateScriptCommandDeeplinkOptions | CreateExtensionDeeplinkOptions;
 
 function getProtocol() {
-  return environment.raycastVersion.includes("alpha")
-    ? process.env.RAYCASTX
-      ? "raycast-x-internal://"
-      : "raycastinternal://"
-    : "raycast://";
+  if (process.env.RAYCAST_SCHEME) {
+    return `${process.env.RAYCAST_SCHEME}://`;
+  }
+  return "raycast://";
 }
 
 function getOwnerOrAuthorName() {

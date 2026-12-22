@@ -1,5 +1,12 @@
 import { baseExec, ExecOptions, ParseExecOutputHandler } from "./exec-utils";
 
+type ExecImperativeOptions = ExecOptions & {
+  /**
+   * A Signal object that allows you to abort the command if required via an AbortController object.
+   */
+  signal?: AbortSignal;
+};
+
 /**
  * Executes a command and returns a Promise that resolves with its parsed output. This is the
  * imperative sibling of {@link useExec}, for use outside of React render (AI tools, `no-view`
@@ -24,13 +31,6 @@ import { baseExec, ExecOptions, ParseExecOutputHandler } from "./exec-utils";
  * }
  * ```
  */
-type ExecImperativeOptions = ExecOptions & {
-  /**
-   * A Signal object that allows you to abort the command if required via an AbortController object.
-   */
-  signal?: AbortSignal;
-};
-
 export async function exec<T = string>(
   command: string,
   options?: {

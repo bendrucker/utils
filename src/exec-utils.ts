@@ -425,9 +425,9 @@ export async function baseExec<T = string>(
   const options = {
     stripFinalNewline: true,
     ...execOptions,
-    timeout: execOptions.timeout || 10000,
+    timeout: execOptions.timeout ?? 10000,
     signal,
-    encoding: execOptions.encoding || "utf8",
+    encoding: execOptions.encoding === null ? "buffer" : execOptions.encoding || "utf8",
     env: {
       // The default Unix `PATH` is meaningless on Windows and would collide with `process.env.Path`.
       ...(process.platform === "win32" ? {} : { PATH: "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin" }),
@@ -439,9 +439,7 @@ export async function baseExec<T = string>(
   const spawned = crossSpawn(file, args, options) as childProcess.ChildProcessWithoutNullStreams;
   const spawnedPromise = getSpawnedPromise(spawned, options);
 
-  if (input) {
-    spawned.stdin.end(input);
-  }
+  spawned.stdin.end(input);
 
   const [{ error, exitCode, signal: exitSignal, timedOut }, stdoutResult, stderrResult] = await getSpawnedResult(
     spawned,

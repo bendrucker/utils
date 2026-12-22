@@ -105,6 +105,7 @@ export function useExec<T, U = undefined>(
     onData,
     onWillExecute,
     initialData,
+    cacheWriteDebounce,
     execute,
     keepPreviousData,
     onError,
@@ -114,6 +115,7 @@ export function useExec<T, U = undefined>(
 
   const useCachedPromiseOptions: ExecCachedPromiseOptions<T, U> = {
     initialData,
+    cacheWriteDebounce,
     execute,
     keepPreviousData,
     onError,
